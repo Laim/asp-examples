@@ -1,4 +1,4 @@
-﻿using Laim.Backup.ProtonDrive.Interfaces;
+﻿using Laim.Backup.ProtonDrive.Abstractions;
 using Laim.Backup.ProtonDrive.Results;
 
 namespace ProtonDriveCliExample.ExampleData
