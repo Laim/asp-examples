@@ -1,0 +1,28 @@
+services:
+  protondrivecliexample:
+    container_name: protondrivecliexample
+    image: protondrivecliexample:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ASPNETCORE_HTTP_PORTS: "8080"
+
+      # Proton Drive CLI Configuration
+      PROTON_DRIVE_CACHE_DIR: "/data/proton-drive/cache"
+      PROTON_DRIVE_CREDENTIALS_STORE: "pass"
+      GNUPGHOME: "/data/proton-drive/home/.gnupg"
+      PASSWORD_STORE_DIR: "/data/proton-drive/home/.password-store"
+
+      # Laim.Backup.ProtonDrive Configuration
+      ProtonDriveBackup__CacheDirectory: "/data/proton-drive/cache"
+      ProtonDriveBackup__CredentialsStore: "pass"
+
+    volumes:
+      - ./data:/data
