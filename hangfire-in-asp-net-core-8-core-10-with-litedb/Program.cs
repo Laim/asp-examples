@@ -1,8 +1,7 @@
 using Hangfire;
 using Hangfire.LiteDB;
-using HangfireExample.BackupService;
 using HangfireExample.Data;
-using LiteDB;
+using HangfireExample.ExampleData;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,7 +31,7 @@ namespace HangfireExample
             builder.Services.AddControllersWithViews();
 
             // REQUIRED: Register our backup Service 
-            builder.Services.AddScoped<IBackupService, BackupService.BackupService>();
+            builder.Services.AddScoped<IBackupService, BackupService>();
 
             // REQUIRED: Register Hangfire
             builder.Services.AddHangfire(config =>
